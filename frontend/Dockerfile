@@ -29,7 +29,7 @@ RUN npm run build
 
 # A branch upstream still maintains, and so still rebuilds. The tag of one
 # that has ended, like the 1.27 this used to be, is never patched again.
-FROM nginx:1.30-alpine@sha256:0985e772fb9f729e6fa0980da05fca5d9c468e870eed43071545afa9d2e27d94
+FROM nginx:1.31-alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
 
 # Substituted into the config by the base image's entrypoint on start, so the
 # same image serves compose and every cluster. The filter keeps envsubst to
