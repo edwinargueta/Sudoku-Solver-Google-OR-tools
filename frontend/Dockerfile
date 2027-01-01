@@ -7,7 +7,7 @@
 #
 # Both bases are pinned by digest as well as tag, so a rebuild of the same
 # commit gets the same image. Dependabot moves the digests.
-FROM --platform=$BUILDPLATFORM node:24-alpine@sha256:ebfe2f90462722a7a4de65e91990e97fe0d401c70e0e762c5b53302f905ec1c1 AS build
+FROM --platform=$BUILDPLATFORM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS build
 
 WORKDIR /src
 COPY package.json package-lock.json .npmrc ./
@@ -29,7 +29,7 @@ RUN npm run build
 
 # A branch upstream still maintains, and so still rebuilds. The tag of one
 # that has ended, like the 1.27 this used to be, is never patched again.
-FROM nginx:1.30-alpine@sha256:0985e772fb9f729e6fa0980da05fca5d9c468e870eed43071545afa9d2e27d94
+FROM nginx:1.31-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
 
 # Substituted into the config by the base image's entrypoint on start, so the
 # same image serves compose and every cluster. The filter keeps envsubst to
